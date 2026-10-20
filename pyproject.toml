@@ -11,7 +11,9 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-
+    # has_role, which hides the admin link from the accounts the panel
+    # refuses, lives in the framework since 1.19.0.
+    "splent_framework>=1.19.0",
 ]
 
 [tool.setuptools]

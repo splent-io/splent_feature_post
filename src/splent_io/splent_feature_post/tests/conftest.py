@@ -9,9 +9,10 @@ from splent_framework.db import db
 def logged_in_client(test_client):
     """A test client authenticated as a fresh editor user.
 
-    The post admin screens are login_required. The active product always
-    ships auth (the admin panel is mandatory), so the user is created
-    directly, the way the sibling features' test suites do.
+    The post admin screens are for the panel's roles, so the editor is a
+    staff account. The active product always ships auth (the admin panel is
+    mandatory), so the user is created directly, the way the sibling
+    features' test suites do.
     """
     from splent_io.splent_feature_auth.models import User
 
@@ -22,7 +23,8 @@ def logged_in_client(test_client):
             user = User(email=email, active=True)
             user.set_password("1234")
             db.session.add(user)
-            db.session.commit()
+        user.role = "staff"
+        db.session.commit()
 
     test_client.post(
         "/login",

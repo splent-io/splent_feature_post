@@ -119,7 +119,7 @@ def init_feature(app):
         post = service.get_by_slug(kwargs.get("slug"))
         # Drafts and scheduled posts (published with a future date) answer
         # 404 until their time, indistinguishable from a missing post.
-        # Admins check them through the login-only preview route instead.
+        # The panel checks them through the preview route instead.
         if not service.is_public(post):
             abort(404)
         return render_template(

@@ -7,7 +7,7 @@ so the post appears by itself when its time arrives. The tests exercise the
 two sides of that comparison by inserting posts dated in the past and in the
 future, which is exactly the before/after of a scheduled post's lifetime.
 
-The preview route is login-only and blind to status and schedule, so drafts
+The preview route is panel-only and blind to status and schedule, so drafts
 and scheduled posts can be checked before their time. Assertions avoid
 translated wording (the product may run in Spanish); they rely on stable
 markers such as data-post-state and the post-preview-bar class.

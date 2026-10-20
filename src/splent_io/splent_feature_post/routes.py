@@ -2,13 +2,16 @@ import re
 from datetime import datetime
 
 from flask import abort, flash, redirect, render_template, request, url_for
-from flask_login import login_required
 
 from splent_io.splent_feature_post import post_bp
 from splent_io.splent_feature_post.models import Category, Post
 from splent_framework.db import db
+from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import get_config
+
+# Only the panel's accounts manage this content (as in the admin dashboard).
+PANEL_ROLES = ("admin", "staff")
 
 post_service = service_proxy("PostService")
 
@@ -116,7 +119,7 @@ def _media_images():
 # ADMIN — posts
 # =====================================================================
 @post_bp.route("/admin/posts", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_index():
     posts = Post.query.order_by(Post.published_at.desc()).all()
     return render_template("post/admin/list.html", posts=posts)
@@ -135,7 +138,7 @@ def _after_save(post):
 
 
 @post_bp.route("/admin/posts/new", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_new():
     if request.method == "POST":
         data = _form_to_data(request.form)
@@ -158,7 +161,7 @@ def admin_new():
 
 
 @post_bp.route("/admin/posts/<int:post_id>/edit", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_edit(post_id):
     post = Post.query.get_or_404(post_id)
     if request.method == "POST":
@@ -183,11 +186,11 @@ def admin_edit(post_id):
 
 
 @post_bp.route("/admin/posts/<int:post_id>/preview", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_preview(post_id):
     """The post exactly as the public detail template renders it.
 
-    Login-only and deliberately blind to status and schedule, so drafts and
+    Panel-only and deliberately blind to status and schedule, so drafts and
     scheduled posts can be checked before their time. The template shows a
     preview bar on top so the screen cannot be mistaken for the live page.
     """
@@ -201,7 +204,7 @@ def admin_preview(post_id):
 
 
 @post_bp.route("/admin/posts/<int:post_id>/delete", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_delete(post_id):
     post = Post.query.get_or_404(post_id)
     title = post.title
