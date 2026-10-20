@@ -1,8 +1,10 @@
 """post feature configuration.
 
 POST_PERMALINK controls the public URL structure of posts (WordPress-style).
-Default matches diversolab.us.es (/%Y/%m/%d/%postname%) so existing links keep
-working. Tokens: %Y/%year%, %m/%monthnum%, %d/%day%, %postname%/%slug%.
+The default, /%Y/%m/%d/%postname%, is the day and name structure WordPress
+offers. A product that must keep the links of an earlier site working sets
+the structure that site served. Tokens: %Y/%year%, %m/%monthnum%, %d/%day%,
+%postname%/%slug%.
 
 POST_INDEX_PATH is the path of the public blog index (default /blog); category
 archives hang from it (<path>/category/<slug>). POST_PAGE_SIZE is how many

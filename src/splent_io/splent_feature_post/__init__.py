@@ -9,8 +9,9 @@ from splent_io.splent_feature_post.services import PostService
 post_bp = create_blueprint(__name__)
 
 # WordPress-style permalink structure. Configurable per product via
-# app.config['POST_PERMALINK']. The default matches diversolab.us.es so existing
-# links keep working (SEO).
+# app.config['POST_PERMALINK']. The default is the day and name structure
+# WordPress offers. A product that must keep the links of an earlier site
+# working (SEO) sets the structure that site served.
 DEFAULT_PERMALINK = "/%Y/%m/%d/%postname%"
 
 # Public index path of the blog. Configurable per product via
