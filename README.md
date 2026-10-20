@@ -22,10 +22,13 @@ edited, previewed before they go live and deleted.
 
 ## Access
 
-The screens under `/admin/posts` open for the accounts whose role is `admin`
-or `staff`, the same pair the admin dashboard lets in. Any other signed-in
-account gets 403 and does not see the Posts link in the sidebar, and an
-anonymous visitor is sent to log in. The public blog stays open to everyone.
+The screens under `/admin/posts`, the preview of a draft among them, open
+for the accounts whose role is `admin` or `staff`, the same pair the admin
+dashboard lets in. Any other signed-in account gets 403 and does not see the
+Posts link in the sidebar, and an anonymous visitor is sent to log in. The
+public blog stays open to everyone, signed in or not. A draft or a scheduled
+post answers 404 there for every account, the panel's included, and the
+panel checks it through the preview.
 
 There is no setting for these roles, and a refinement cannot replace the
 views that check them, because it may add routes to this feature but never
