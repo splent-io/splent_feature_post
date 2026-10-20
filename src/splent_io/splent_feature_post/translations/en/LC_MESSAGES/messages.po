@@ -252,7 +252,7 @@ msgid "Scheduled"
 msgstr ""
 
 #: src/splent_io/splent_feature_post/templates/post/detail.html
-msgid "This is a preview. Only logged in users can see this page."
+msgid "This is a preview. Only the accounts that manage the posts in the panel can see this page."
 msgstr ""
 
 #: src/splent_io/splent_feature_post/templates/post/detail.html

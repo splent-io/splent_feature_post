@@ -10,8 +10,12 @@ from splent_io.splent_feature_post.routes import PANEL_ROLES
 
 
 def post_admin_link():
-    """Sidebar entry for the Posts management screen (the WP-plugin pattern)."""
-    if not has_role(*PANEL_ROLES):
+    """Sidebar entry for the Posts management screen (the WP-plugin pattern).
+
+    Drawn for the accounts the screen lets in. Asking with the endpoint the
+    link opens makes it follow an access policy another feature registers.
+    """
+    if not has_role(*PANEL_ROLES, endpoint="post.admin_index"):
         return ""
     active = (
         "active"

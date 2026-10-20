@@ -260,8 +260,8 @@ msgid "Scheduled"
 msgstr "Programada"
 
 #: src/splent_io/splent_feature_post/templates/post/detail.html
-msgid "This is a preview. Only logged in users can see this page."
-msgstr "Esto es una vista previa. Solo los usuarios con sesión iniciada pueden ver esta página."
+msgid "This is a preview. Only the accounts that manage the posts in the panel can see this page."
+msgstr "Esto es una vista previa. Solo las cuentas que gestionan las entradas en el panel pueden ver esta página."
 
 #: src/splent_io/splent_feature_post/templates/post/detail.html
 msgid "Back to editing"
