@@ -14,7 +14,18 @@
  * the original <textarea> as clean semantic HTML (strong/em, h2/h3, lists,
  * blockquote, pre, links, images). Pasted markup passes a whitelist
  * sanitizer. Markup already stored on the post is left alone beyond b/i
- * normalization, so content imported from WordPress survives editing.
+ * normalization and the cleaning below, so content imported from WordPress
+ * survives editing.
+ *
+ * Nothing stored or pasted runs here. Markup is never handed to the page's
+ * own innerHTML: it is parsed into an inert document (DOMParser), where no
+ * script runs and no image loads, so an onerror cannot fire. There it loses
+ * every element that runs or loads something (script, style, iframe,
+ * object, svg, form controls and the like), every on* and style attribute
+ * and every address that is not http, https, mailto or relative. Only then
+ * are its nodes moved into the editing surface. Serializing copies the
+ * surface the same way, and pasted markup, once clean, goes in through
+ * insertHTML so it can be undone.
  */
 (function () {
   "use strict";
@@ -31,6 +42,102 @@
     table: 1, thead: 1, tbody: 1, tr: 1, th: 1, td: 1
   };
   var PASTE_ATTRS = { a: ["href"], img: ["src", "alt"] };
+
+  /* Elements dropped with everything inside them before any markup is
+     shown. They run script, load another document, restyle the page, are
+     form controls that would be submitted with the post's own <form> (a
+     stored <input name="status"> would set the status), or are parsed
+     differently once the page runs script, which lets markup that looked
+     harmless turn into an element that runs (noscript, svg, math). */
+  var DROPPED_TAGS = {
+    script: 1, style: 1, link: 1, meta: 1, base: 1, title: 1,
+    iframe: 1, frame: 1, frameset: 1, object: 1, embed: 1, applet: 1,
+    noscript: 1, noembed: 1, noframes: 1, template: 1, xmp: 1, plaintext: 1,
+    svg: 1, math: 1, portal: 1,
+    input: 1, button: 1, select: 1, textarea: 1, option: 1, optgroup: 1,
+    datalist: 1, output: 1, keygen: 1
+  };
+
+  /* Containers that would nest inside the post's <form>: the tag goes and
+     what it holds stays. */
+  var UNWRAPPED_TAGS = { form: 1, fieldset: 1 };
+
+  /* Attributes that hold an address the browser follows or loads. */
+  var URL_ATTRS = {
+    href: 1, src: 1, "xlink:href": 1, action: 1, formaction: 1,
+    poster: 1, background: 1, data: 1, codebase: 1, ping: 1, srcset: 1
+  };
+
+  /* The scheme a browser reads in an address, the way the framework's
+     is_safe_url reads it: C0 controls and spaces at the ends dropped, tabs
+     and newlines inside removed, any case. Null for a relative address. */
+  function urlScheme(value) {
+    var cleaned = String(value)
+      .replace(/[\t\n\r]/g, "")
+      .replace(/^[\u0000-\u0020]+|[\u0000-\u0020]+$/g, "");
+    var match = /^([a-z][a-z0-9+.\-]*):/i.exec(cleaned);
+    return match ? match[1].toLowerCase() : null;
+  }
+
+  function isSafeUrl(value) {
+    var scheme = urlScheme(value);
+    return scheme === null || scheme === "http" || scheme === "https" || scheme === "mailto";
+  }
+
+  /* The body of an inert document holding the markup in html. A document
+     DOMParser builds has no browsing context: its scripts never run and its
+     images never load, so parsing markup there cannot run any of it. */
+  function parseInert(html) {
+    return new DOMParser().parseFromString(String(html || ""), "text/html").body;
+  }
+
+  /* Strip from an inert tree whatever could run once it is live. */
+  function neutralize(root) {
+    var nodes = Array.prototype.slice.call(root.querySelectorAll("*"));
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!root.contains(el)) continue; // inside an element already dropped
+      var tag = el.localName.toLowerCase();
+      if (DROPPED_TAGS[tag]) {
+        el.parentNode.removeChild(el);
+        continue;
+      }
+      if (UNWRAPPED_TAGS[tag]) {
+        unwrap(el);
+        continue;
+      }
+      var attrs = Array.prototype.slice.call(el.attributes);
+      for (var j = 0; j < attrs.length; j++) {
+        var name = attrs[j].name.toLowerCase();
+        if (
+          name.indexOf("on") === 0 ||
+          name === "style" ||
+          name === "srcdoc" ||
+          // A name shadows the page's own document.<name> (a stored
+          // <img name="execCommand"> would break the editor).
+          name === "name" ||
+          (URL_ATTRS[name] && !isSafeUrl(attrs[j].value))
+        ) {
+          el.removeAttribute(attrs[j].name);
+        }
+      }
+    }
+    return root;
+  }
+
+  /* The markup in html parsed inert and neutralized, ready to become live. */
+  function cleanTree(html) {
+    return neutralize(parseInert(html));
+  }
+
+  /* Replace the content of a live element with the nodes of a clean tree.
+     The nodes are moved, not serialized and parsed again, so what is shown
+     is exactly the tree that was checked. */
+  function replaceContent(target, tree) {
+    while (target.firstChild) target.removeChild(target.firstChild);
+    var doc = target.ownerDocument;
+    while (tree.firstChild) target.appendChild(doc.adoptNode(tree.firstChild));
+  }
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -91,8 +198,11 @@
           el.removeAttribute(attrs[j].name);
         }
       }
-      if (tag === "a" && /^\s*javascript:/i.test(el.getAttribute("href") || "")) {
+      if (tag === "a" && !isSafeUrl(el.getAttribute("href") || "")) {
         el.removeAttribute("href");
+      }
+      if (tag === "img" && !isSafeUrl(el.getAttribute("src") || "")) {
+        el.removeAttribute("src");
       }
     }
   }
@@ -117,8 +227,9 @@
   }
 
   function serialize(area) {
-    var scratch = area.ownerDocument.createElement("div");
-    scratch.innerHTML = area.innerHTML;
+    // A detached <div> of the page would still load the images it parses
+    // and fire their handlers, so the copy is made in an inert document.
+    var scratch = cleanTree(area.innerHTML);
     normalizeStored(scratch);
     var html = scratch.innerHTML;
     // An empty document is an empty string, not a leftover placeholder.
@@ -140,7 +251,7 @@
     var sourceMode = false;
     var savedRange = null;
 
-    area.innerHTML = textarea.value;
+    replaceContent(area, cleanTree(textarea.value));
     if (!area.innerHTML.replace(/\s+/g, "")) area.innerHTML = "<p><br></p>";
     textarea.hidden = true;
     textarea.classList.add("splent-editor__sourcearea");
@@ -216,7 +327,7 @@
         return;
       }
       var url = window.prompt(linkPrompt, "https://");
-      if (!url || url === "https://") return;
+      if (!url || url === "https://" || !isSafeUrl(url)) return;
       var sel = window.getSelection();
       if (!sel.rangeCount || sel.isCollapsed) {
         document.execCommand(
@@ -238,7 +349,7 @@
     function insertCheckedImage() {
       var checked = dialog.querySelector("input[type=radio]:checked");
       dialog.close();
-      if (!checked || !checked.value) return;
+      if (!checked || !checked.value || !isSafeUrl(checked.value)) return;
       var label = checked.closest ? checked.closest("label") : null;
       var thumb = label ? label.querySelector("img") : null;
       var alt = thumb ? (thumb.getAttribute("alt") || "") : "";
@@ -257,7 +368,7 @@
         sourceMode = true;
         textarea.focus();
       } else {
-        area.innerHTML = textarea.value;
+        replaceContent(area, cleanTree(textarea.value));
         textarea.hidden = true;
         area.hidden = false;
         sourceMode = false;
@@ -325,8 +436,7 @@
       e.preventDefault();
       var html = data.getData("text/html");
       if (html) {
-        var scratch = document.createElement("div");
-        scratch.innerHTML = html;
+        var scratch = cleanTree(html);
         sanitizePasted(scratch);
         document.execCommand("insertHTML", false, scratch.innerHTML);
       } else {

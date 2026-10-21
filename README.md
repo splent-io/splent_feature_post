@@ -25,6 +25,16 @@ them, the preview included, draws them through the framework's `rich_text`
 filter, which keeps the formatting and drops scripts, event handlers and
 `javascript:` links.
 
+The panel writes the content with a small editor bundled with the feature
+(`assets/vendor/splent-editor.js`), and the stored body never runs there
+either. The editor parses the stored body, anything pasted and the HTML
+typed in its source view into an inert document, where no script runs and
+no image loads. There it drops the elements that run or load something
+(`script`, `style`, `iframe`, `object`, `svg`, form controls and the like),
+every `on*` and `style` attribute and every address that is not `http`,
+`https`, `mailto` or relative, and only then moves the nodes into the
+editing surface.
+
 ## Access
 
 The screens under `/admin/posts`, the preview of a draft among them, open
