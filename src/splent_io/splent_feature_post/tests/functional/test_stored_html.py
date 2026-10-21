@@ -9,7 +9,10 @@ javascript: links.
 
 The delete button in the panel wrote its question inside its inline
 confirm(), so a translation with a quote ended the script's string. The
-question now travels in a data attribute the confirm reads.
+question now travels in a data attribute the confirm reads. A translation
+is markup to the template, which writes it as it is, so the question goes
+through striptags, whose plain text the template then escapes, and a
+quote in it no longer ends the attribute.
 """
 
 from datetime import datetime
@@ -164,3 +167,34 @@ def test_the_delete_confirm_reads_its_question_as_data(test_client):
     # The script is the same in every language, and the question is its text.
     assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
     assert form["data-confirm"] == question
+
+
+def test_a_translated_question_with_a_quote_stays_inside_the_confirm(
+    test_client, monkeypatch
+):
+    """A catalog may word the question with quotes, and it stays one value."""
+    import flask_babel
+
+    quoted = 'Remove the "Hello" post? It can\'t be undone.'
+    real = flask_babel.get_translations
+
+    class _Quoted:
+        def __init__(self, translations):
+            self._translations = translations
+
+        def ugettext(self, message):
+            if message == REMOVE_QUESTION:
+                return quoted
+            return self._translations.ugettext(message)
+
+        def __getattr__(self, name):
+            return getattr(self._translations, name)
+
+    post_id, _address = _post(test_client, content="<p>x</p>")
+    _sign_in_as_admin(test_client)
+    monkeypatch.setattr(flask_babel, "get_translations", lambda: _Quoted(real()))
+    response = test_client.get("/admin/posts")
+    assert response.status_code == 200
+    form = _form(response.get_data(as_text=True), f"/admin/posts/{post_id}/delete")
+    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    assert form["data-confirm"] == quoted
