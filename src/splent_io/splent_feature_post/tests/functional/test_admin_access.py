@@ -3,9 +3,9 @@
 The admin screens only asked for a login, so any registered account could
 write, publish and delete posts and preview the drafts, and the sidebar
 offered the link to everyone. Staff and admins get in, a plain account gets
-403 and an anonymous visitor is sent to log in, while the public blog opens
-without an account. Another feature can decide for these screens with an
-access policy, and the sidebar link follows it.
+403 and an anonymous visitor is sent to log in, while the public blog and
+its styles open without an account. Another feature can decide for these
+screens with an access policy, and the sidebar link follows it.
 
 Every test here runs without the access policies other features register at
 startup, so the product's own policies cannot open or close these screens
@@ -16,17 +16,25 @@ import re
 from datetime import datetime, timedelta
 
 import pytest
+from flask import Flask
 from flask_login import login_user
 
 from splent_framework.db import db
 from splent_framework.decorators.decorators import register_access_policy
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_auth.repositories import UserRepository
+from splent_io.splent_feature_post import post_bp
 from splent_io.splent_feature_post.models import Category, Post
 
 pytestmark = pytest.mark.usefixtures("no_access_policies")
 
 PACKAGE = "splent_io.splent_feature_post"
+
+# The start of every feature's package, a refiner's included.
+FEATURE_PACKAGES = "splent_io.splent_feature_"
+
+# A file the blueprint's assets route serves.
+ASSET = {"subfolder": "css", "filename": "post.css"}
 
 FORM = {"title": "Written in the panel", "content": "<p>Body</p>", "status": "draft"}
 
@@ -75,14 +83,16 @@ ADMIN_ENDPOINTS = [
     ("POST", "/admin/posts/<int:post_id>/delete", 302, _deleted),
 ]
 
-# Every other rule the feature serves, open to everyone, and what a visitor
-# without an account gets back. The index and the permalink follow the
-# product's POST_INDEX_PATH and POST_PERMALINK, so they are filled in from
-# its configuration.
+# Every other rule the feature serves, open to everyone, what a visitor
+# without an account gets back and the text the page shows, if any. The
+# index and the permalink follow the product's POST_INDEX_PATH and
+# POST_PERMALINK, so they are filled in from its configuration. The assets
+# route is the framework's and serves the blog's styles to every visitor.
 PUBLIC_ENDPOINTS = [
-    ("GET", "{index}", 200),
-    ("GET", "{index}/category/<slug>", 200),
-    ("GET", "{permalink}", 200),
+    ("GET", "{index}", 200, PUBLIC_TITLE),
+    ("GET", "{index}/category/<slug>", 200, PUBLIC_TITLE),
+    ("GET", "{permalink}", 200, PUBLIC_TITLE),
+    ("GET", "/post/<subfolder>/<path:filename>", 200, None),
 ]
 
 
@@ -106,17 +116,27 @@ def _configured(app):
     }
 
 
-def _served(app):
-    """The rules this feature's own views serve, by the module defining them.
+def _in_package(module):
+    return module == PACKAGE or module.startswith(PACKAGE + ".")
 
-    A refiner adds routes to this blueprint through extends.routes from its
-    own package, and the blueprint's assets route is the framework's, so
-    neither belongs to this feature and neither is classified here.
+
+def _served(app):
+    """(method, rule) for every rule this feature serves.
+
+    A rule counts when its endpoint is on this feature's blueprint or its
+    view lives in this feature's package. The endpoint brings in the assets
+    route, whose view is the framework's BaseBlueprint, and the module
+    brings in the permalink, which the feature adds to the app outside the
+    blueprint. A view from another feature's package is left out even on
+    this blueprint. A refiner adds it through extends.routes, and its own
+    suite classifies it.
     """
     served = set()
     for rule in app.url_map.iter_rules():
         module = getattr(app.view_functions[rule.endpoint], "__module__", "") or ""
-        if module == PACKAGE or module.startswith(PACKAGE + "."):
+        ours = rule.endpoint.startswith(post_bp.name + ".") or _in_package(module)
+        refined = module.startswith(FEATURE_PACKAGES) and not _in_package(module)
+        if ours and not refined:
             for method in rule.methods - {"HEAD", "OPTIONS"}:
                 served.add((method, rule.rule))
     return served
@@ -176,6 +196,7 @@ def _public_call(test_client, method, rule):
         "month": f"{published_at.month:02d}",
         "day": f"{published_at.day:02d}",
         "slug": PUBLIC_SLUG,
+        **ASSET,
     }
     url = re.sub(
         r"<(?:[^:>]+:)?([^>]+)>",
@@ -233,10 +254,11 @@ def test_a_panel_account_gets_in(test_client, endpoint, role):
 
 @pytest.mark.parametrize("endpoint", PUBLIC_ENDPOINTS, ids=_ids)
 def test_a_public_route_opens_without_an_account(test_client, endpoint):
-    method, rule, expected = endpoint
+    method, rule, expected, shown = endpoint
     response = _public_call(test_client, method, rule)
     assert response.status_code == expected
-    assert PUBLIC_TITLE in response.get_data(as_text=True)
+    if shown is not None:
+        assert shown in response.get_data(as_text=True)
 
 
 def test_every_route_is_classified(test_app):
@@ -251,6 +273,28 @@ def test_every_route_is_classified(test_app):
     assert not any(rule.startswith("/admin") for _, rule in public)
     assert sorted(served - gated - public) == [], "classify these routes"
     assert sorted((gated | public) - served) == [], "these routes are gone"
+
+
+@pytest.mark.usefixtures("test_app")
+def test_a_view_a_refiner_adds_is_left_to_its_own_suite():
+    """A view from another feature's package on this blueprint is left out.
+
+    The refiner's package starts as this one does, as a refiner's often
+    does, so only this package and its modules count as the feature's own.
+    The feature's views and the assets route stay in.
+    """
+    app = Flask(__name__)
+    app.register_blueprint(post_bp)
+
+    def refined():
+        return ""
+
+    refined.__module__ = PACKAGE + "_refined.routes"
+    app.add_url_rule("/admin/posts/refined", f"{post_bp.name}.refined", refined)
+    served = _served(app)
+    assert ("GET", "/admin/posts/refined") not in served
+    assert ("GET", "/admin/posts") in served
+    assert ("GET", "/post/<subfolder>/<path:filename>") in served
 
 
 @pytest.mark.parametrize(
