@@ -20,12 +20,19 @@
  * Nothing stored or pasted runs here. Markup is never handed to the page's
  * own innerHTML: it is parsed into an inert document (DOMParser), where no
  * script runs and no image loads, so an onerror cannot fire. There it loses
- * every element that runs or loads something (script, style, iframe,
- * object, svg, form controls and the like), every on* and style attribute
- * and every address that is not http, https, mailto or relative. Only then
- * are its nodes moved into the editing surface. Serializing copies the
- * surface the same way, and pasted markup, once clean, goes in through
- * insertHTML so it can be undone.
+ * every element that runs or loads something (script, style, object, svg,
+ * form controls and the like), every on* and style attribute and every
+ * address that is not http, https, mailto or relative. Only then are its
+ * nodes moved into the editing surface. Serializing copies the surface the
+ * same way, and pasted markup, once clean, goes in through insertHTML so it
+ * can be undone.
+ *
+ * An iframe stays, because posts embed YouTube and Vimeo players in one and
+ * dropping it would delete the video on the next save. It loses its on*
+ * handlers, srcdoc, name and style like any element, and its src unless
+ * that is https; without one it stays as an empty frame the author can
+ * see. Which hosts the public pages actually show is up to the server's
+ * rich_text filter and RICH_TEXT_EMBED_HOSTS.
  */
 (function () {
   "use strict";
@@ -39,19 +46,27 @@
     p: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, ul: 1, ol: 1, li: 1,
     blockquote: 1, pre: 1, code: 1, a: 1, img: 1, strong: 1, em: 1,
     br: 1, hr: 1, figure: 1, figcaption: 1,
-    table: 1, thead: 1, tbody: 1, tr: 1, th: 1, td: 1
+    table: 1, thead: 1, tbody: 1, tr: 1, th: 1, td: 1,
+    iframe: 1
   };
-  var PASTE_ATTRS = { a: ["href"], img: ["src", "alt"] };
+  /* A pasted iframe keeps what the server's rich_text filter keeps on an
+     embedded player. */
+  var PASTE_ATTRS = {
+    a: ["href"], img: ["src", "alt"],
+    iframe: ["src", "width", "height", "title", "allow", "allowfullscreen"]
+  };
 
   /* Elements dropped with everything inside them before any markup is
      shown. They run script, load another document, restyle the page, are
      form controls that would be submitted with the post's own <form> (a
      stored <input name="status"> would set the status), or are parsed
      differently once the page runs script, which lets markup that looked
-     harmless turn into an element that runs (noscript, svg, math). */
+     harmless turn into an element that runs (noscript, svg, math). An
+     iframe is not among them: it holds an embedded player, and
+     neutralize keeps it with an https src only. */
   var DROPPED_TAGS = {
     script: 1, style: 1, link: 1, meta: 1, base: 1, title: 1,
-    iframe: 1, frame: 1, frameset: 1, object: 1, embed: 1, applet: 1,
+    frame: 1, frameset: 1, object: 1, embed: 1, applet: 1,
     noscript: 1, noembed: 1, noframes: 1, template: 1, xmp: 1, plaintext: 1,
     svg: 1, math: 1, portal: 1,
     input: 1, button: 1, select: 1, textarea: 1, option: 1, optgroup: 1,
@@ -82,6 +97,12 @@
   function isSafeUrl(value) {
     var scheme = urlScheme(value);
     return scheme === null || scheme === "http" || scheme === "https" || scheme === "mailto";
+  }
+
+  /* An iframe loads its page as soon as it is live, in the browser of the
+     admin who opened the post, so it only keeps an https address. */
+  function isFrameUrl(value) {
+    return urlScheme(value) === "https";
   }
 
   /* The body of an inert document holding the markup in html. A document
@@ -116,7 +137,9 @@
           // A name shadows the page's own document.<name> (a stored
           // <img name="execCommand"> would break the editor).
           name === "name" ||
-          (URL_ATTRS[name] && !isSafeUrl(attrs[j].value))
+          (URL_ATTRS[name] && !isSafeUrl(attrs[j].value)) ||
+          // The frame itself stays so the author still sees it.
+          (tag === "iframe" && name === "src" && !isFrameUrl(attrs[j].value))
         ) {
           el.removeAttribute(attrs[j].name);
         }
@@ -202,6 +225,9 @@
         el.removeAttribute("href");
       }
       if (tag === "img" && !isSafeUrl(el.getAttribute("src") || "")) {
+        el.removeAttribute("src");
+      }
+      if (tag === "iframe" && !isFrameUrl(el.getAttribute("src") || "")) {
         el.removeAttribute("src");
       }
     }

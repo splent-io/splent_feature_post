@@ -30,10 +30,16 @@ The panel writes the content with a small editor bundled with the feature
 either. The editor parses the stored body, anything pasted and the HTML
 typed in its source view into an inert document, where no script runs and
 no image loads. There it drops the elements that run or load something
-(`script`, `style`, `iframe`, `object`, `svg`, form controls and the like),
-every `on*` and `style` attribute and every address that is not `http`,
-`https`, `mailto` or relative, and only then moves the nodes into the
-editing surface.
+(`script`, `style`, `object`, `svg`, form controls and the like), every
+`on*` and `style` attribute and every address that is not `http`, `https`,
+`mailto` or relative, and only then moves the nodes into the editing
+surface.
+
+An `iframe` stays, so a post that embeds a YouTube or Vimeo player keeps it
+when it is edited and saved. It loses its `on*` handlers, `srcdoc`, `name`
+and `style`, and its `src` when that is not `https`, which leaves an empty
+frame the author can still see. The `rich_text` filter and
+`RICH_TEXT_EMBED_HOSTS` still decide which players the public pages show.
 
 ## Access
 

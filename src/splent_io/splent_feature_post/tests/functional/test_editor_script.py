@@ -10,6 +10,10 @@ nothing runs or loads, strips what could run there, and moves the nodes
 into the surface. Its behaviour needs a browser, so these tests read the
 script the panel serves and check that every way markup reached the page
 is gone and the inert parsing is there.
+
+An iframe is the one element that loads something and still stays, since
+posts embed YouTube and Vimeo players in one and the editor deleted them on
+save while it dropped iframes. It keeps an https src only.
 """
 
 import re
@@ -57,7 +61,6 @@ def test_no_element_of_the_page_parses_markup(script):
         'name === "style"',
         # The elements that run or load something are dropped.
         "script: 1, style: 1",
-        "iframe: 1",
         "object: 1",
         # Addresses are read the way the framework's is_safe_url reads them.
         'scheme === "http" || scheme === "https" || scheme === "mailto"',
@@ -65,3 +68,45 @@ def test_no_element_of_the_page_parses_markup(script):
 )
 def test_the_inert_tree_loses_what_could_run(script, what):
     assert what in script
+
+
+def _object_literal(script, name):
+    """The text between the braces of ``var <name> = { ... };``."""
+    match = re.search(r"var %s = \{(.*?)\};" % name, script, re.S)
+    assert match, name
+    return match.group(1)
+
+
+def _keys(script, name):
+    return set(re.findall(r'"?([\w:-]+)"?\s*:', _object_literal(script, name)))
+
+
+def test_an_embedded_player_survives_loading_and_saving(script):
+    """Dropping iframes deleted every YouTube or Vimeo embed on save."""
+    dropped = _keys(script, "DROPPED_TAGS")
+    assert "iframe" not in dropped
+    # The other elements that load another document still go.
+    assert {"frame", "frameset", "object", "embed", "portal"} <= dropped
+
+
+def test_a_kept_iframe_only_loads_an_https_address(script):
+    assert 'return urlScheme(value) === "https";' in script
+    # neutralize, which the stored body, the paste and the save all pass,
+    # takes the src off an iframe that is not https and keeps the frame.
+    assert 'tag === "iframe" && name === "src" && !isFrameUrl(' in script
+    # The paste filter checks it again on the whitelisted copy.
+    assert 'tag === "iframe" && !isFrameUrl(' in script
+
+
+def test_a_pasted_iframe_keeps_what_the_server_keeps(script):
+    assert "iframe" in _keys(script, "PASTE_TAGS")
+    match = re.search(r"iframe:\s*\[([^\]]*)\]", _object_literal(script, "PASTE_ATTRS"))
+    assert match
+    assert re.findall(r'"([^"]+)"', match.group(1)) == [
+        "src",
+        "width",
+        "height",
+        "title",
+        "allow",
+        "allowfullscreen",
+    ]
