@@ -24,7 +24,7 @@
             {% for c in post.categories %}<a class="badge" href="{{ url_for('post.category', slug=c.slug) }}">{{ c.name }}</a>{% endfor %}
         </p>
         {% endif %}
-        <div class="prose">{{ post.content | safe }}</div>
+        <div class="prose">{{ post.content | rich_text }}</div>
 
         {% for hook in get_template_hooks("post.comments") %}{{ hook(post) | safe }}{% endfor %}
 

@@ -20,6 +20,11 @@ until its time comes. The home page gets a latest posts section through the
 The panel manages the posts at `/admin/posts`, where they are written,
 edited, previewed before they go live and deleted.
 
+A post's content and excerpt are stored HTML, and every page that shows
+them, the preview included, draws them through the framework's `rich_text`
+filter, which keeps the formatting and drops scripts, event handlers and
+`javascript:` links.
+
 ## Access
 
 The screens under `/admin/posts`, the preview of a draft among them, open
