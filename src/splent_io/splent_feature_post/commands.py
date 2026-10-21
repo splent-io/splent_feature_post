@@ -14,7 +14,7 @@ import click
 
 @click.command("hello")
 def hello():
-    """Example command — replace with your own."""
+    """Example command, replace it with your own."""
     click.echo("  Hello from splent_feature_post!")
 
 

@@ -51,7 +51,7 @@ translations = ["en", "es"]
 docker     = []
 
 [tool.splent.contract.provides.commands_help]
-hello = { usage = "", help = "Example command \u2014 replace with your own." }
+hello = { usage = "", help = "Example command, replace it with your own." }
 
 [tool.splent.contract.requires]
 features = []
