@@ -17,7 +17,7 @@ post_service = service_proxy("PostService")
 
 
 # =====================================================================
-# PUBLIC — the blog index and category archives. Both are registered
+# PUBLIC, the blog index and category archives. Both are registered
 # dynamically in __init__.py from the configurable POST_INDEX_PATH
 # (default /blog), like the permalink route that serves post detail.
 # =====================================================================
@@ -116,7 +116,7 @@ def _media_images():
 
 
 # =====================================================================
-# ADMIN — posts
+# ADMIN, posts
 # =====================================================================
 @post_bp.route("/admin/posts", methods=["GET"])
 @role_required(*PANEL_ROLES)

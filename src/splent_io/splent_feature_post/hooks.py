@@ -50,4 +50,5 @@ def latest_posts_section():
 register_template_hook("layout.authenticated_sidebar", post_admin_link)
 register_template_hook("home.section", latest_posts_section, order=20)
 # The public Blog entry is declared via register_nav_item() in __init__.py and
-# composed into the main nav by the theme (Menus editor) — no layout.nav hook.
+# composed into the main nav by the theme (Menus editor), so there is no
+# layout.nav hook.

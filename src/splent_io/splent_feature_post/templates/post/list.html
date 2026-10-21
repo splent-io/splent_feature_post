@@ -16,8 +16,8 @@
 <div class="container section">
     <div class="card-grid">
         {% for p in posts %}
-        {# <article>, not one big <a> — the category badges are links of their
-           own and anchors cannot nest. The title/image keep the main link. #}
+        {# <article>, not one big <a>, because the category badges are links of
+           their own and anchors cannot nest. The title/image keep the main link. #}
         <article class="card">
             <a class="card__link" href="{{ post_url(p) }}">
                 {% if p.featured_image %}<img class="card__img" src="{{ p.featured_image }}" alt="">{% endif %}

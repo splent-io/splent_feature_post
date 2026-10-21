@@ -44,7 +44,7 @@ class Post(db.Model):
     """A blog post.
 
     The public URL is derived from the product's configurable permalink
-    structure (default ``/%Y/%m/%d/%postname%``) — see ``build_permalink``.
+    structure (default ``/%Y/%m/%d/%postname%``), see ``build_permalink``.
     """
 
     __tablename__ = "post"
@@ -90,7 +90,7 @@ class Post(db.Model):
         ``featured_image`` is just a size variant of it (e.g. featured
         ``<uuid>-2.jpeg`` vs body ``<uuid>.jpeg``). Showing both duplicates the
         image. Return True only when the featured image's size-stripped base name
-        is NOT already referenced anywhere in the body — so the standalone image
+        is NOT already referenced anywhere in the body, so the standalone image
         is shown only when the body does not already contain it.
         """
         if not self.featured_image:

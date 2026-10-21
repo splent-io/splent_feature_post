@@ -3,7 +3,7 @@ Integration tests for splent_feature_post.
 
 Integration tests exercise services and repositories against a real
 test database.  They verify that queries, transactions and model
-relationships work correctly — without going through HTTP.
+relationships work correctly, without going through HTTP.
 """
 
 

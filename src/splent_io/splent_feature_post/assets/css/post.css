@@ -1,4 +1,4 @@
-/* splent_feature_post — public blog styles.
+/* splent_feature_post, public blog styles.
  *
  * Shipped via the asset registry (register_asset in __init__.py), not inline
  * <style>/<link> tags. Token-driven so it inherits each product's skin
@@ -27,8 +27,8 @@
     margin: 1rem 0;
 }
 
-/* Body images come from the WordPress import at full size — constrain them to
-   the column so they never overflow onto the sidebar. */
+/* Body images come from the WordPress import at full size, so constrain them
+   to the column and they never overflow onto the sidebar. */
 .post-main .prose img {
     max-width: 100%;
     height: auto;
