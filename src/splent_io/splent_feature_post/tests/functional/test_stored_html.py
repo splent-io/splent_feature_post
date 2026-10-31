@@ -165,7 +165,7 @@ def test_the_delete_confirm_reads_its_question_as_data(test_client):
     with test_client.application.test_request_context():
         question = gettext(REMOVE_QUESTION)
     # The script is the same in every language, and the question is its text.
-    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    assert "onsubmit" not in form  # the framework's data-confirm asks
     assert form["data-confirm"] == question
 
 
@@ -196,5 +196,5 @@ def test_a_translated_question_with_a_quote_stays_inside_the_confirm(
     response = test_client.get("/admin/posts")
     assert response.status_code == 200
     form = _form(response.get_data(as_text=True), f"/admin/posts/{post_id}/delete")
-    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    assert "onsubmit" not in form  # the framework's data-confirm asks
     assert form["data-confirm"] == quoted

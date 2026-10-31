@@ -64,9 +64,14 @@
                 </div>
             </div>
             <div class="col-12">
-                <label class="form-label">{{ _('Featured image') }}</label>
+                <label class="form-label" for="post-featured-image">{{ _('Featured image') }}</label>
+                {# media is optional: without it the image is an address. #}
+                {% if has_endpoint('media.admin_index') %}
                 {% from "media/_picker.html" import media_picker %}
                 {{ media_picker("featured_image", post.featured_image if post else None, media, value_attr="url") }}
+                {% else %}
+                <input name="featured_image" id="post-featured-image" type="url" class="form-control" value="{{ post.featured_image if post and post.featured_image else '' }}">
+                {% endif %}
             </div>
             <div class="col-md-4">
                 <label class="form-label">{{ _('Published at') }}</label>
@@ -116,6 +121,7 @@
 {# Insert image dialog for the editor. Outside the <form> on purpose, so the
    picker radios are never submitted with the post. Reuses the one shared
    media picker, the same control the featured image uses. #}
+{% if has_endpoint('media.admin_index') %}
 <dialog class="splent-editor-dialog" data-editor-image-dialog>
     <h2 class="h5 mb-3">{{ _('Insert image') }}</h2>
     {{ media_picker("editor_image", None, media, value_attr="url", allow_none=false) }}
@@ -124,6 +130,7 @@
         <button type="button" class="btn btn-primary" data-editor-image-insert>{{ _('Insert image') }}</button>
     </div>
 </dialog>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}

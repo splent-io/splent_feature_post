@@ -5,13 +5,14 @@ from flask import abort, flash, redirect, render_template, request, url_for
 
 from splent_io.splent_feature_post import post_bp
 from splent_io.splent_feature_post.models import Category, Post
+from splent_framework.content import unique_slug
 from splent_framework.db import db
 from splent_framework.decorators.decorators import role_required
+from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import get_config
+from flask_babel import gettext as _
 
-# Only the panel's accounts manage this content (as in the admin dashboard).
-PANEL_ROLES = ("admin", "staff")
 
 post_service = service_proxy("PostService")
 
@@ -72,15 +73,7 @@ def _slugify(value):
 
 
 def _unique_slug(value, exclude_id=None):
-    base = _slugify(value)
-    slug, i = base, 2
-    while True:
-        q = Post.query.filter_by(slug=slug)
-        if exclude_id:
-            q = q.filter(Post.id != exclude_id)
-        if not q.first():
-            return slug
-        slug, i = f"{base}-{i}", i + 1
+    return unique_slug(Post, value, exclude_id, fallback="post")
 
 
 def _form_to_data(form):
@@ -143,7 +136,7 @@ def admin_new():
     if request.method == "POST":
         data = _form_to_data(request.form)
         if not data["title"]:
-            flash("Title is required.", "danger")
+            flash(_("Title is required."), "danger")
             return redirect(url_for("post.admin_new"))
         data["slug"] = _unique_slug(data["title"])
         post = Post(**data)
@@ -167,7 +160,7 @@ def admin_edit(post_id):
     if request.method == "POST":
         data = _form_to_data(request.form)
         if not data["title"]:
-            flash("Title is required.", "danger")
+            flash(_("Title is required."), "danger")
             return redirect(url_for("post.admin_edit", post_id=post_id))
         if data["title"] != post.title:
             data["slug"] = _unique_slug(data["title"], exclude_id=post.id)

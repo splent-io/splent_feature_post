@@ -3,9 +3,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: splent_feature_post\n"
-"POT-Creation-Date: 2026-06-28 00:00+0000\n"
+"Project-Id-Version:  splent_feature_post\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 18:15+0000\n"
 "PO-Revision-Date: 2026-06-28 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
 "Language-Team: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -14,170 +16,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_post/hooks.py:18
+#: src/splent_io/splent_feature_post/hooks.py:29
 #: src/splent_io/splent_feature_post/templates/post/admin/list.html:3
 #: src/splent_io/splent_feature_post/templates/post/admin/list.html:8
 msgid "Posts"
 msgstr "Entradas"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:7
-msgid "Edit post"
-msgstr "Editar entrada"
+#: src/splent_io/splent_feature_post/routes.py:139
+#: src/splent_io/splent_feature_post/routes.py:163
+msgid "Title is required."
+msgstr "El título es obligatorio."
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:7
-msgid "New post"
-msgstr "Nueva entrada"
+#: src/splent_io/splent_feature_post/templates/post/detail.html:10
+msgid ""
+"This is a preview. Only the accounts that manage the posts in the panel "
+"can see this page."
+msgstr ""
+"Esto es una vista previa. Solo las cuentas que gestionan las entradas en "
+"el panel pueden ver esta página."
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:8
-msgid "← Back to posts"
-msgstr "← Volver a entradas"
+#: src/splent_io/splent_feature_post/templates/post/detail.html:11
+msgid "Back to editing"
+msgstr "Volver a la edición"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:21
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:25
-msgid "Title"
-msgstr "Título"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:25
-msgid "Excerpt"
-msgstr "Extracto"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:29
-msgid "Content"
-msgstr "Contenido"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:33
-msgid "Featured image"
-msgstr "Imagen destacada"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:35
-msgid "Path (e.g. /static/uploads/...) or URL. The media library is at"
-msgstr "Ruta (p. ej. /static/uploads/...) o URL. La biblioteca multimedia está en"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:38
-msgid "Published at"
-msgstr "Publicado el"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:42
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:27
-msgid "Status"
-msgstr "Estado"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:44
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:41
-msgid "Published"
-msgstr "Publicada"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:45
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:43
-msgid "Draft"
-msgstr "Borrador"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:49
-msgid "Comments"
-msgstr "Comentarios"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:51
-msgid "Open"
-msgstr "Abiertos"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:52
-msgid "Closed"
-msgstr "Cerrados"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:56
-msgid "Categories"
-msgstr "Categorías"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:67
-msgid "No categories yet."
-msgstr "Aún no hay categorías."
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:72
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:73
-msgid "Create post"
-msgstr "Crear entrada"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html:73
-msgid "Save changes"
-msgstr "Guardar cambios"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:9
-msgid "Manage blog posts and their status."
-msgstr "Gestiona las entradas del blog y su estado."
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:11
-msgid "+ New post"
-msgstr "+ Nueva entrada"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:26
-msgid "Date"
-msgstr "Fecha"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:28
-msgid "Actions"
-msgstr "Acciones"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:47
-msgid "Edit"
-msgstr "Editar"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:48
-msgid "Remove this post?"
-msgstr "¿Eliminar esta entrada?"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:49
-msgid "Remove"
-msgstr "Eliminar"
-
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html:55
-#: src/splent_io/splent_feature_post/templates/post/list.html:26
-msgid "No posts yet."
-msgstr "Aún no hay entradas."
-
-#: src/splent_io/splent_feature_post/templates/post/detail.html:6
-#: src/splent_io/splent_feature_post/templates/post/list.html:3
-#: src/splent_io/splent_feature_post/templates/post/list.html:6
-msgid "Blog"
-msgstr "Blog"
-
-#: src/splent_io/splent_feature_post/templates/post/detail.html:25
-msgid "Back to blog"
-msgstr "Volver al blog"
-
-#: src/splent_io/splent_feature_post/templates/post/detail.html:30
+#: src/splent_io/splent_feature_post/templates/post/detail.html:38
 msgid "Related posts"
 msgstr "Otras entradas relacionadas"
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:11
-msgid "News and updates."
-msgstr "Noticias y novedades."
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:8
-msgid "Posts in this category."
-msgstr "Entradas de esta categoría."
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:41
-msgid "Blog pages"
-msgstr "Páginas del blog"
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:43
-#: src/splent_io/splent_feature_post/templates/post/list.html:45
-msgid "Newer posts"
-msgstr "Entradas más recientes"
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:47
-msgid "Page %(page)s of %(total)s"
-msgstr "Página %(page)s de %(total)s"
-
-#: src/splent_io/splent_feature_post/templates/post/list.html:49
-#: src/splent_io/splent_feature_post/templates/post/list.html:51
-msgid "Older posts"
-msgstr "Entradas más antiguas"
 
 #: src/splent_io/splent_feature_post/templates/post/home_latest.html:3
 msgid "Latest posts"
@@ -187,82 +51,233 @@ msgstr "Últimas publicaciones"
 msgid "View all"
 msgstr "Ver todas"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/list.html:8
+msgid "Posts in this category."
+msgstr "Entradas de esta categoría."
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:11
+msgid "News and updates."
+msgstr "Noticias y novedades."
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:65
+#: src/splent_io/splent_feature_post/templates/post/list.html:35
+msgid "No posts yet."
+msgstr "Aún no hay entradas."
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:42
+#: src/splent_io/splent_feature_post/templates/post/list.html:44
+msgid "Newer posts"
+msgstr "Entradas más recientes"
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:46
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Página %(page)s de %(total)s"
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:48
+#: src/splent_io/splent_feature_post/templates/post/list.html:50
+msgid "Older posts"
+msgstr "Entradas más antiguas"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:11
+msgid "Edit post"
+msgstr "Editar entrada"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:11
+msgid "New post"
+msgstr "Nueva entrada"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:12
+msgid "← Back to posts"
+msgstr "← Volver a entradas"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:26
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:25
+msgid "Title"
+msgstr "Título"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:30
+msgid "Excerpt"
+msgstr "Extracto"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:34
+msgid "Content"
+msgstr "Contenido"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:39
 msgid "Link URL"
 msgstr "URL del enlace"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:41
 msgid "Text formatting"
 msgstr "Formato de texto"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:42
 msgid "Bold"
 msgstr "Negrita"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:43
 msgid "Italic"
 msgstr "Cursiva"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:45
 msgid "Heading 2"
 msgstr "Encabezado 2"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:46
 msgid "Heading 3"
 msgstr "Encabezado 3"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:48
 msgid "Bulleted list"
 msgstr "Lista con viñetas"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:49
 msgid "Numbered list"
 msgstr "Lista numerada"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:50
 msgid "Blockquote"
 msgstr "Cita"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:52
 msgid "Link"
 msgstr "Enlace"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:53
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:126
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:130
 msgid "Insert image"
 msgstr "Insertar imagen"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:54
 msgid "Code block"
 msgstr "Bloque de código"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:56
 msgid "Undo"
 msgstr "Deshacer"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:57
 msgid "Redo"
 msgstr "Rehacer"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:59
 msgid "Edit HTML source"
 msgstr "Editar HTML"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
-msgid "Leave empty to publish now. A published post with a future date stays hidden until that time."
-msgstr "Déjalo vacío para publicar ahora. Una entrada publicada con fecha futura permanece oculta hasta ese momento."
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:67
+msgid "Featured image"
+msgstr "Imagen destacada"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/form.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:77
+msgid "Published at"
+msgstr "Publicado el"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:79
+msgid ""
+"Leave empty to publish now. A published post with a future date stays "
+"hidden until that time."
+msgstr ""
+"Déjalo vacío para publicar ahora. Una entrada publicada con fecha futura "
+"permanece oculta hasta ese momento."
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:82
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:26
+msgid "Status"
+msgstr "Estado"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:84
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:51
+msgid "Published"
+msgstr "Publicada"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:85
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:42
+msgid "Draft"
+msgstr "Borrador"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:89
+msgid "Comments"
+msgstr "Comentarios"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:91
+msgid "Open"
+msgstr "Abiertos"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:92
+msgid "Closed"
+msgstr "Cerrados"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:96
+msgid "Categories"
+msgstr "Categorías"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:107
+msgid "No categories yet."
+msgstr "Aún no hay categorías."
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:112
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:129
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:116
 msgid "Save and preview"
 msgstr "Guardar y previsualizar"
 
-#: src/splent_io/splent_feature_post/templates/post/admin/list.html
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:117
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:117
+msgid "Create post"
+msgstr "Crear entrada"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:9
+msgid "Manage blog posts and their status."
+msgstr "Gestiona las entradas del blog y su estado."
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:11
+msgid "+ New post"
+msgstr "+ Nueva entrada"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:27
+msgid "Actions"
+msgstr "Acciones"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:46
 msgid "Scheduled"
 msgstr "Programada"
 
-#: src/splent_io/splent_feature_post/templates/post/detail.html
-msgid "This is a preview. Only the accounts that manage the posts in the panel can see this page."
-msgstr "Esto es una vista previa. Solo las cuentas que gestionan las entradas en el panel pueden ver esta página."
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:56
+msgid "Edit"
+msgstr "Editar"
 
-#: src/splent_io/splent_feature_post/templates/post/detail.html
-msgid "Back to editing"
-msgstr "Volver a la edición"
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:57
+msgid "Remove this post?"
+msgstr "¿Eliminar esta entrada?"
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:59
+msgid "Remove"
+msgstr "Eliminar"
+
+#~ msgid "Path (e.g. /static/uploads/...) or URL. The media library is at"
+#~ msgstr ""
+#~ "Ruta (p. ej. /static/uploads/...) o URL."
+#~ " La biblioteca multimedia está en"
+
+#~ msgid "Date"
+#~ msgstr "Fecha"
+
+#~ msgid "Blog"
+#~ msgstr "Blog"
+
+#~ msgid "Back to blog"
+#~ msgstr "Volver al blog"
+
+#~ msgid "Blog pages"
+#~ msgstr "Páginas del blog"
+

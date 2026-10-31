@@ -1,4 +1,6 @@
 {% extends "public_base.html" %}
+{% set meta_description = (post.excerpt or post.content) | summary %}
+{% set og_type = "article" %}
 
 {% block title %}{{ post.title }} — {{ SPLENT_APP }}{% endblock %}
 
