@@ -1,0 +1,263 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-31 18:15+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_post/hooks.py:29
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:3
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:8
+msgid "Posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/routes.py:139
+#: src/splent_io/splent_feature_post/routes.py:163
+msgid "Title is required."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/detail.html:10
+msgid ""
+"This is a preview. Only the accounts that manage the posts in the panel "
+"can see this page."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/detail.html:11
+msgid "Back to editing"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/detail.html:38
+msgid "Related posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/home_latest.html:3
+msgid "Latest posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/home_latest.html:4
+msgid "View all"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:8
+msgid "Posts in this category."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:11
+msgid "News and updates."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:65
+#: src/splent_io/splent_feature_post/templates/post/list.html:35
+msgid "No posts yet."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:42
+#: src/splent_io/splent_feature_post/templates/post/list.html:44
+msgid "Newer posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:46
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/list.html:48
+#: src/splent_io/splent_feature_post/templates/post/list.html:50
+msgid "Older posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:11
+msgid "Edit post"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:3
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:11
+msgid "New post"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:12
+msgid "← Back to posts"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:26
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:25
+msgid "Title"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:30
+msgid "Excerpt"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:34
+msgid "Content"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:39
+msgid "Link URL"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:41
+msgid "Text formatting"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:42
+msgid "Bold"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:43
+msgid "Italic"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:45
+msgid "Heading 2"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:46
+msgid "Heading 3"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:48
+msgid "Bulleted list"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:49
+msgid "Numbered list"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:50
+msgid "Blockquote"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:52
+msgid "Link"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:53
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:126
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:130
+msgid "Insert image"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:54
+msgid "Code block"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:56
+msgid "Undo"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:57
+msgid "Redo"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:59
+msgid "Edit HTML source"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:67
+msgid "Featured image"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:77
+msgid "Published at"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:79
+msgid ""
+"Leave empty to publish now. A published post with a future date stays "
+"hidden until that time."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:82
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:26
+msgid "Status"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:84
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:51
+msgid "Published"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:85
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:42
+msgid "Draft"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:89
+msgid "Comments"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:91
+msgid "Open"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:92
+msgid "Closed"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:96
+msgid "Categories"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:107
+msgid "No categories yet."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:112
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:129
+msgid "Cancel"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:116
+msgid "Save and preview"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:117
+msgid "Save changes"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/form.html:117
+msgid "Create post"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:9
+msgid "Manage blog posts and their status."
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:11
+msgid "+ New post"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:27
+msgid "Actions"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:46
+msgid "Scheduled"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:56
+msgid "Edit"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:57
+msgid "Remove this post?"
+msgstr ""
+
+#: src/splent_io/splent_feature_post/templates/post/admin/list.html:59
+msgid "Remove"
+msgstr ""
+
