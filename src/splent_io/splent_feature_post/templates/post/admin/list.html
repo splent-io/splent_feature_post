@@ -44,7 +44,7 @@
                     {% elif p.is_scheduled %}
                     <td data-post-state="scheduled">
                         <span class="badge bg-warning text-dark">{{ _('Scheduled') }}</span>
-                        <div class="text-muted small">{{ p.published_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                        <div class="text-muted small">{{ p.published_at | datetime }}</div>
                     </td>
                     {% else %}
                     <td data-post-state="published">

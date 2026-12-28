@@ -6,6 +6,7 @@ from flask import abort, flash, redirect, render_template, request, url_for
 from splent_io.splent_feature_post import post_bp
 from splent_io.splent_feature_post.models import Category, Post
 from splent_framework.content import unique_slug
+from splent_framework.dates import from_field
 from splent_framework.db import db
 from splent_framework.decorators.decorators import role_required
 from splent_framework.roles import PANEL_ROLES
@@ -77,13 +78,11 @@ def _unique_slug(value, exclude_id=None):
 
 
 def _form_to_data(form):
-    raw = (form.get("published_at") or "").strip()
-    published_at = datetime.utcnow()
-    if raw:
-        try:
-            published_at = datetime.fromisoformat(raw)
-        except ValueError:
-            pass
+    try:
+        published_at = from_field(form.get("published_at")) or datetime.utcnow()
+    except ValueError:
+        # No browser sends one, and "now" would publish what was to wait.
+        abort(400)
     return {
         "title": (form.get("title") or "").strip(),
         "excerpt": (form.get("excerpt") or "").strip(),

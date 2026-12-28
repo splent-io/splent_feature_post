@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 
 from flask import url_for
 
+from splent_framework.dates import format_datetime
 from splent_framework.db import db
 from splent_io.splent_feature_post import build_permalink
 from splent_io.splent_feature_post.models import Category, Post
@@ -224,9 +225,9 @@ def test_admin_list_labels_draft_scheduled_and_published(logged_in_client):
     assert 'data-post-state="published"' in html
 
     # The scheduled row shows when the post will go live.
-    with app.app_context():
-        when = db.session.get(Post, scheduled_id).published_at
-    assert when.strftime("%Y-%m-%d %H:%M") in html
+    with app.test_request_context():
+        when = format_datetime(db.session.get(Post, scheduled_id).published_at)
+    assert when in html
 
 
 # ---------------------------------------------------------------------------
