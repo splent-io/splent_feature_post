@@ -21,12 +21,12 @@
     <div class="card-body">
         <div class="row g-3">
             <div class="col-12">
-                <label class="form-label">{{ _('Title') }} *</label>
-                <input name="title" class="form-control" required value="{{ values.title if values else '' }}">
+                <label class="form-label" for="title">{{ _('Title') }} *</label>
+                <input id="title" name="title" class="form-control" required value="{{ values.title if values else '' }}">
             </div>
             <div class="col-12">
-                <label class="form-label">{{ _('Excerpt') }}</label>
-                <textarea name="excerpt" class="form-control" rows="3">{{ values.excerpt if values else '' }}</textarea>
+                <label class="form-label" for="excerpt">{{ _('Excerpt') }}</label>
+                <textarea id="excerpt" name="excerpt" class="form-control" rows="3">{{ values.excerpt if values else '' }}</textarea>
             </div>
             <div class="col-12">
                 <label class="form-label" for="post-content">{{ _('Content') }}</label>
@@ -72,20 +72,20 @@
                 {% endif %}
             </div>
             <div class="col-md-4">
-                <label class="form-label">{{ _('Published at') }}</label>
-                <input name="published_at" type="datetime-local" class="form-control" value="{{ values.published_at | datetime_field if values else '' }}">
+                <label class="form-label" for="published_at">{{ _('Published at') }}</label>
+                <input id="published_at" name="published_at" type="datetime-local" class="form-control" value="{{ values.published_at | datetime_field if values else '' }}">
                 <div class="form-text">{{ _('Leave empty to publish now. A published post with a future date stays hidden until that time.') }}</div>
             </div>
             <div class="col-md-4">
-                <label class="form-label">{{ _('Status') }}</label>
-                <select name="status" class="form-select">
+                <label class="form-label" for="status">{{ _('Status') }}</label>
+                <select id="status" name="status" class="form-select">
                     <option value="published" {{ 'selected' if values and values.status == 'published' else '' }}>{{ _('Published') }}</option>
                     <option value="draft" {{ 'selected' if values and values.status == 'draft' else '' }}>{{ _('Draft') }}</option>
                 </select>
             </div>
             <div class="col-md-4">
-                <label class="form-label">{{ _('Comments') }}</label>
-                <select name="comment_status" class="form-select">
+                <label class="form-label" for="comment_status">{{ _('Comments') }}</label>
+                <select id="comment_status" name="comment_status" class="form-select">
                     <option value="open" {{ 'selected' if values and values.comment_status == 'open' else '' }}>{{ _('Open') }}</option>
                     <option value="closed" {{ 'selected' if values and values.comment_status == 'closed' else '' }}>{{ _('Closed') }}</option>
                 </select>

@@ -21,7 +21,7 @@
         <article class="card">
             <a class="card__link" href="{{ post_url(p) }}">
                 {% if p.featured_image %}<img class="card__img" src="{{ p.featured_image }}" alt="">{% endif %}
-                <h3 class="card__title">{{ p.title }}</h3>
+                <h2 class="card__title">{{ p.title }}</h2>
             </a>
             <p class="card__meta">{{ p.date.strftime('%d %b %Y') }}</p>
             {% if p.excerpt %}<div class="card__text">{{ p.excerpt | rich_text }}</div>{% endif %}
