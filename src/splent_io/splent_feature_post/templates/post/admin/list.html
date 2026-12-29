@@ -11,11 +11,7 @@
     <a href="{{ url_for('post.admin_new') }}" class="btn btn-primary">{{ _('+ New post') }}</a>
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
-    {% endfor %}
-{% endwith %}
+{{ flashes() }}
 
 <div class="card">
     <div class="table-responsive">
@@ -54,10 +50,7 @@
                     {% endif %}
                     <td class="text-end">
                         <a href="{{ url_for('post.admin_edit', post_id=p.id) }}" class="btn btn-sm btn-outline-primary">{{ _('Edit') }}</a>
-                        <form method="POST" action="{{ url_for('post.admin_delete', post_id=p.id) }}" class="d-inline" data-confirm-tone="danger" data-confirm="{{ _('Remove this post?') | striptags }}">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button class="btn btn-sm btn-outline-danger" type="submit" title="{{ _('Remove') }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-                        </form>
+                        {{ delete_button(url_for('post.admin_delete', post_id=p.id), p.title) }}
                     </td>
                 </tr>
                 {% else %}

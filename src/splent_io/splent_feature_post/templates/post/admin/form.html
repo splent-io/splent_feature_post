@@ -14,11 +14,7 @@
     <a href="{{ url_for('post.admin_index') }}" class="btn btn-outline-secondary">{{ _('← Back to posts') }}</a>
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
-    {% endfor %}
-{% endwith %}
+{{ flashes() }}
 
 <form method="POST" class="card">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -7,12 +7,8 @@ panel's preview. They now go through the framework's rich_text filter, which
 keeps the formatting an editor writes and drops scripts, event handlers and
 javascript: links.
 
-The delete button in the panel wrote its question inside its inline
-confirm(), so a translation with a quote ended the script's string. The
-question now travels in a data attribute the confirm reads. A translation
-is markup to the template, which writes it as it is, so the question goes
-through striptags, whose plain text the template then escapes, and a
-quote in it no longer ends the attribute.
+The delete button in the panel asks with the post's title, which stays data
+whatever it contains.
 """
 
 from datetime import datetime
@@ -51,7 +47,6 @@ KEPT = (
 DROPPED = ("stored-script", "stored-onerror", "stored-js-link")
 
 # The question the delete button asks, before translation.
-REMOVE_QUESTION = "Remove this post?"
 
 
 class _Forms(HTMLParser):
@@ -84,12 +79,14 @@ def _own_gate(no_access_policies):
     """The panel's own roles decide, with no access policy."""
 
 
-def _post(test_client, slug="stored-html", status="published", **fields):
+def _post(
+    test_client, slug="stored-html", status="published", title="Stored HTML", **fields
+):
     """A post dated in the past, and its public address."""
     app = test_client.application
     with app.app_context():
         post = Post(
-            title="Stored HTML",
+            title=title,
             slug=slug,
             status=status,
             published_at=datetime(2026, 1, 15, 10, 0),
@@ -154,47 +151,10 @@ def test_the_latest_posts_section_cleans_the_stored_excerpt(test_client):
     _assert_cleaned(html)
 
 
-def test_the_delete_confirm_reads_its_question_as_data(test_client):
-    from flask_babel import gettext
-
-    post_id, _address = _post(test_client, content="<p>x</p>")
+def test_the_delete_confirm_names_the_post_as_data(test_client):
+    title = 'The "Hello" post</form><script>x</script>'
+    post_id, _address = _post(test_client, content="<p>x</p>", title=title)
     _sign_in_as_admin(test_client)
-    response = test_client.get("/admin/posts")
-    assert response.status_code == 200
-    form = _form(response.get_data(as_text=True), f"/admin/posts/{post_id}/delete")
-    with test_client.application.test_request_context():
-        question = gettext(REMOVE_QUESTION)
-    # The script is the same in every language, and the question is its text.
-    assert "onsubmit" not in form  # the framework's data-confirm asks
-    assert form["data-confirm"] == question
-
-
-def test_a_translated_question_with_a_quote_stays_inside_the_confirm(
-    test_client, monkeypatch
-):
-    """A catalog may word the question with quotes, and it stays one value."""
-    import flask_babel
-
-    quoted = 'Remove the "Hello" post? It can\'t be undone.'
-    real = flask_babel.get_translations
-
-    class _Quoted:
-        def __init__(self, translations):
-            self._translations = translations
-
-        def ugettext(self, message):
-            if message == REMOVE_QUESTION:
-                return quoted
-            return self._translations.ugettext(message)
-
-        def __getattr__(self, name):
-            return getattr(self._translations, name)
-
-    post_id, _address = _post(test_client, content="<p>x</p>")
-    _sign_in_as_admin(test_client)
-    monkeypatch.setattr(flask_babel, "get_translations", lambda: _Quoted(real()))
-    response = test_client.get("/admin/posts")
-    assert response.status_code == 200
-    form = _form(response.get_data(as_text=True), f"/admin/posts/{post_id}/delete")
-    assert "onsubmit" not in form  # the framework's data-confirm asks
-    assert form["data-confirm"] == quoted
+    html = test_client.get("/admin/posts").get_data(as_text=True)
+    form = _form(html, f"/admin/posts/{post_id}/delete")
+    assert form["data-confirm"] == f"Remove {title}?"
