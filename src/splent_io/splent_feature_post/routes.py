@@ -1,9 +1,8 @@
-from datetime import datetime
-
 from flask import abort, redirect, render_template, request, url_for
 
 from splent_io.splent_feature_post import post_bp
 from splent_io.splent_feature_post.models import Category, Post
+from splent_framework.dates import utcnow
 from splent_framework.admin import Panel
 from splent_framework.decorators.decorators import role_required
 from splent_framework.roles import PANEL_ROLES
@@ -86,7 +85,7 @@ class PostPanel(Panel):
                 values[name] = usual
         # A post is dated when it is saved unless the form says when.
         if not errors and not values.get("published_at"):
-            values["published_at"] = datetime.utcnow()
+            values["published_at"] = utcnow()
         ids = form.getlist("categories", type=int)
         values["categories"] = (
             Category.query.filter(Category.id.in_(ids)).all() if ids else []

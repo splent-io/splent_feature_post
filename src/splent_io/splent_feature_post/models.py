@@ -1,9 +1,9 @@
 import os
 import re
-from datetime import datetime
 
 from sqlalchemy.dialects.mysql import LONGTEXT
 
+from splent_framework.dates import utcnow
 from splent_framework.db import db
 
 # Trailing WordPress-style size suffix before the extension, e.g.
@@ -56,7 +56,7 @@ class Post(db.Model):
     # Rich HTML body (TinyMCE). LONGTEXT on MySQL so long posts are not truncated.
     content = db.Column(db.Text().with_variant(LONGTEXT, "mysql"), default="")
     featured_image = db.Column(db.String(512), default="")  # /static/uploads/<file>
-    published_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    published_at = db.Column(db.DateTime, default=utcnow, index=True)
     status = db.Column(db.String(32), default="published")  # published | draft
     comment_status = db.Column(db.String(16), default="open")  # open | closed
     order = db.Column(db.Integer, default=0)
@@ -67,7 +67,7 @@ class Post(db.Model):
 
     @property
     def date(self):
-        return self.published_at or datetime.utcnow()
+        return self.published_at or utcnow()
 
     @property
     def is_scheduled(self):
@@ -79,7 +79,7 @@ class Post(db.Model):
         return (
             self.status == "published"
             and self.published_at is not None
-            and self.published_at > datetime.utcnow()
+            and self.published_at > utcnow()
         )
 
     @property

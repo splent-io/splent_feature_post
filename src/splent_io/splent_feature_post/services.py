@@ -1,7 +1,6 @@
-from datetime import datetime
-
 from splent_io.splent_feature_post.models import Category, Post
 from splent_io.splent_feature_post.repositories import PostRepository
+from splent_framework.dates import utcnow
 from splent_framework.services.BaseService import BaseService
 
 
@@ -21,7 +20,7 @@ class PostService(BaseService):
         """
         return Post.query.filter(
             Post.status == "published",
-            Post.published_at <= datetime.utcnow(),
+            Post.published_at <= utcnow(),
         )
 
     def is_public(self, post):
@@ -30,7 +29,7 @@ class PostService(BaseService):
             post is not None
             and post.status == "published"
             and post.published_at is not None
-            and post.published_at <= datetime.utcnow()
+            and post.published_at <= utcnow()
         )
 
     def published(self):
