@@ -7,6 +7,8 @@
 {% endblock %}
 
 {% block content %}
+{#- After a refusal the form shows what was typed. #}
+{%- set values = submitted or post %}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
     <h1 class="h3 mb-0">{{ _('Edit post') if post else _('New post') }}</h1>
     <a href="{{ url_for('post.admin_index') }}" class="btn btn-outline-secondary">{{ _('← Back to posts') }}</a>
@@ -24,11 +26,11 @@
         <div class="row g-3">
             <div class="col-12">
                 <label class="form-label">{{ _('Title') }} *</label>
-                <input name="title" class="form-control" required value="{{ post.title if post else '' }}">
+                <input name="title" class="form-control" required value="{{ values.title if values else '' }}">
             </div>
             <div class="col-12">
                 <label class="form-label">{{ _('Excerpt') }}</label>
-                <textarea name="excerpt" class="form-control" rows="3">{{ post.excerpt if post else '' }}</textarea>
+                <textarea name="excerpt" class="form-control" rows="3">{{ values.excerpt if values else '' }}</textarea>
             </div>
             <div class="col-12">
                 <label class="form-label" for="post-content">{{ _('Content') }}</label>
@@ -60,7 +62,7 @@
                         </div>
                         <div class="splent-editor__area" contenteditable="true"></div>
                     </div>
-                    <textarea name="content" id="post-content" class="form-control" rows="14">{{ post.content if post else '' }}</textarea>
+                    <textarea name="content" id="post-content" class="form-control" rows="14">{{ values.content if values else '' }}</textarea>
                 </div>
             </div>
             <div class="col-12">
@@ -68,28 +70,28 @@
                 {# media is optional: without it the image is an address. #}
                 {% if has_endpoint('media.admin_index') %}
                 {% from "media/_picker.html" import media_picker %}
-                {{ media_picker("featured_image", post.featured_image if post else None, media, value_attr="url") }}
+                {{ media_picker("featured_image", values.featured_image if values else None, media, value_attr="url") }}
                 {% else %}
-                <input name="featured_image" id="post-featured-image" type="url" class="form-control" value="{{ post.featured_image if post and post.featured_image else '' }}">
+                <input name="featured_image" id="post-featured-image" type="url" class="form-control" value="{{ values.featured_image if values and values.featured_image else '' }}">
                 {% endif %}
             </div>
             <div class="col-md-4">
                 <label class="form-label">{{ _('Published at') }}</label>
-                <input name="published_at" type="datetime-local" class="form-control" value="{{ post.published_at | datetime_field if post else '' }}">
+                <input name="published_at" type="datetime-local" class="form-control" value="{{ values.published_at | datetime_field if values else '' }}">
                 <div class="form-text">{{ _('Leave empty to publish now. A published post with a future date stays hidden until that time.') }}</div>
             </div>
             <div class="col-md-4">
                 <label class="form-label">{{ _('Status') }}</label>
                 <select name="status" class="form-select">
-                    <option value="published" {{ 'selected' if post and post.status == 'published' else '' }}>{{ _('Published') }}</option>
-                    <option value="draft" {{ 'selected' if post and post.status == 'draft' else '' }}>{{ _('Draft') }}</option>
+                    <option value="published" {{ 'selected' if values and values.status == 'published' else '' }}>{{ _('Published') }}</option>
+                    <option value="draft" {{ 'selected' if values and values.status == 'draft' else '' }}>{{ _('Draft') }}</option>
                 </select>
             </div>
             <div class="col-md-4">
                 <label class="form-label">{{ _('Comments') }}</label>
                 <select name="comment_status" class="form-select">
-                    <option value="open" {{ 'selected' if post and post.comment_status == 'open' else '' }}>{{ _('Open') }}</option>
-                    <option value="closed" {{ 'selected' if post and post.comment_status == 'closed' else '' }}>{{ _('Closed') }}</option>
+                    <option value="open" {{ 'selected' if values and values.comment_status == 'open' else '' }}>{{ _('Open') }}</option>
+                    <option value="closed" {{ 'selected' if values and values.comment_status == 'closed' else '' }}>{{ _('Closed') }}</option>
                 </select>
             </div>
             <div class="col-12">
@@ -98,7 +100,7 @@
                     {% for c in categories %}
                     <div class="col-md-4 col-sm-6">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="categories" value="{{ c.id }}" id="category-{{ c.id }}" {% if post and c in post.categories %}checked{% endif %}>
+                            <input class="form-check-input" type="checkbox" name="categories" value="{{ c.id }}" id="category-{{ c.id }}" {% if values and c in values.categories %}checked{% endif %}>
                             <label class="form-check-label" for="category-{{ c.id }}">{{ c.name }}</label>
                         </div>
                     </div>
