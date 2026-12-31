@@ -1,5 +1,7 @@
-from splent_io.splent_feature_post.models import Category, Post
-from splent_io.splent_feature_post.repositories import PostRepository
+from splent_io.splent_feature_post.repositories import (
+    CategoryRepository,
+    PostRepository,
+)
 from splent_framework.dates import utcnow
 from splent_framework.services.BaseService import BaseService
 
@@ -7,21 +9,10 @@ from splent_framework.services.BaseService import BaseService
 class PostService(BaseService):
     def __init__(self):
         super().__init__(PostRepository())
+        self.category_repository = CategoryRepository()
 
     def get_by_slug(self, slug):
-        return Post.query.filter_by(slug=slug).first()
-
-    def _public_query(self):
-        """Posts visible to the public right now, WordPress semantics.
-
-        Published AND published_at <= now. A published post dated in the
-        future is scheduled; the comparison IS the scheduler, so no cron is
-        needed. Every public listing and the permalink go through this.
-        """
-        return Post.query.filter(
-            Post.status == "published",
-            Post.published_at <= utcnow(),
-        )
+        return self.repository.by_slug(slug)
 
     def is_public(self, post):
         """Whether ``post`` may be served on its public permalink now."""
@@ -33,7 +24,7 @@ class PostService(BaseService):
         )
 
     def published(self):
-        return self._public_query().order_by(Post.published_at.desc()).all()
+        return self.repository.published(utcnow())
 
     def published_page(self, page, per_page):
         """One page of publicly visible posts (newest first) as a Pagination.
@@ -41,26 +32,20 @@ class PostService(BaseService):
         error_out=False so an out-of-range page renders the empty state
         instead of a 404.
         """
-        return (
-            self._public_query()
-            .order_by(Post.published_at.desc())
-            .paginate(page=page, per_page=per_page, error_out=False)
-        )
+        return self.repository.published_page(utcnow(), page, per_page)
 
     def published_page_by_category(self, category, page, per_page):
         """One page of publicly visible posts in ``category`` (newest first)."""
-        return (
-            self._public_query()
-            .filter(Post.categories.any(Category.id == category.id))
-            .order_by(Post.published_at.desc())
-            .paginate(page=page, per_page=per_page, error_out=False)
-        )
+        return self.repository.published_page_in(category.id, utcnow(), page, per_page)
 
     def categories(self):
-        return Category.query.order_by(Category.name.asc()).all()
+        return self.category_repository.by_name()
+
+    def categories_with(self, ids):
+        return self.category_repository.some(ids) if ids else []
 
     def get_category_by_slug(self, slug):
-        return Category.query.filter_by(slug=slug).first()
+        return self.category_repository.by_slug(slug)
 
     def related(self, post, limit=5):
         """Other publicly visible posts to surface alongside ``post``.
@@ -73,18 +58,14 @@ class PostService(BaseService):
         if post is None:
             return []
 
-        base = self._public_query().filter(Post.id != post.id)
-
+        now = utcnow()
         related = []
         seen = {post.id}
 
         category_ids = [c.id for c in post.categories]
         if category_ids:
-            same_category = (
-                base.filter(Post.categories.any(Category.id.in_(category_ids)))
-                .order_by(Post.published_at.desc())
-                .limit(limit)
-                .all()
+            same_category = self.repository.published_besides(
+                post.id, now, limit, category_ids
             )
             for p in same_category:
                 if p.id not in seen:
@@ -93,9 +74,7 @@ class PostService(BaseService):
 
         # Fall back to recent posts when there are not enough by category.
         if len(related) < limit:
-            recent = (
-                base.order_by(Post.published_at.desc()).limit(limit + len(seen)).all()
-            )
+            recent = self.repository.published_besides(post.id, now, limit + len(seen))
             for p in recent:
                 if len(related) >= limit:
                     break

@@ -1,7 +1,7 @@
 from flask import abort, redirect, render_template, request, url_for
 
 from splent_io.splent_feature_post import post_bp
-from splent_io.splent_feature_post.models import Category, Post
+from splent_io.splent_feature_post.models import Post
 from splent_framework.dates import utcnow
 from splent_framework.admin import Panel
 from splent_framework.decorators.decorators import role_required
@@ -86,9 +86,8 @@ class PostPanel(Panel):
         # A post is dated when it is saved unless the form says when.
         if not errors and not values.get("published_at"):
             values["published_at"] = utcnow()
-        ids = form.getlist("categories", type=int)
-        values["categories"] = (
-            Category.query.filter(Category.id.in_(ids)).all() if ids else []
+        values["categories"] = post_service.categories_with(
+            form.getlist("categories", type=int)
         )
         return values, errors
 
@@ -128,7 +127,7 @@ def admin_preview(post_id):
     scheduled posts can be checked before their time. The template shows a
     preview bar on top so the screen cannot be mistaken for the live page.
     """
-    post = Post.query.get_or_404(post_id)
+    post = post_service.get_or_404(post_id)
     return render_template(
         "post/detail.html",
         post=post,
